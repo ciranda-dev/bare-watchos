@@ -57,7 +57,10 @@ targets:
         - name: Link
           script: |
             PATH="${PATH}" "${PWD}/node_modules/.bin/bare-link" \
-              --preset watchos \
+              --host watchos-arm64-32 \
+              --host watchos-arm64 \
+              --host watchos-arm64-simulator \
+              --xcframework \
               --out ${PWD}/app/addons \
               ${PWD}/app/app.js
         - name: Pack

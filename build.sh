@@ -25,27 +25,21 @@ VENDOR="$ROOT/vendor"
 
 # name url commit
 REPOS=(
-  "cmake-toolchains https://github.com/holepunchto/cmake-toolchains 612479a0b9a9b86b5d76cc394d1d5e887196d9f2"
-  "cmake-bare https://github.com/holepunchto/cmake-bare ded6b48247fb4c8d4c4d1689ca9fdd71785eebd3"
-  "cmake-napi https://github.com/holepunchto/cmake-napi 31575256bd4738bf4688396a8aa06615daa3d3c3"
-  "bare-addon-resolve https://github.com/holepunchto/bare-addon-resolve 4aecd3c7f9deab9b3577269b2720f5854a6e4181"
-  "bare-link https://github.com/holepunchto/bare-link 51bf1af86674dfe4ee47f054e10c4fe3db841066"
-  "bare-pack https://github.com/holepunchto/bare-pack 41233ec88be9824cd2454183a9a4bf2eb8d5a0e1"
+  "cmake-napi https://github.com/holepunchto/cmake-napi b823de16eefe81be000400db3ddb687bcdc51e4e" # v1.5.0
   "libuv https://github.com/libuv/libuv 840404ce8ba7cc0204be52389a6cfff9f2c90fb6"   # v1.53.0, what Bare fetches
-  "bare https://github.com/holepunchto/bare c0b6b3b91c9ab41cb64804f9e6383ad6f2bc0667" # v1.36.2, what bare-kit fetches
-  "libjs https://github.com/holepunchto/libjs b03f45213c2c67b0651a3a7d6b07862a0760289a"
-  "libintrusive https://github.com/holepunchto/libintrusive 01eae7f87e0f9613de35572f8cf53e9282e409f4"
-  "bare-kit https://github.com/holepunchto/bare-kit 174ecf83f81682b6ee530a37cec8cff6192dded0"
-  "bare-kit-swift https://github.com/holepunchto/bare-kit-swift 7be67fc2506747cca92975d1d25fcffe6451fe3b"
-  "sodium-native https://github.com/holepunchto/sodium-native f5d984ea4a8e237c8030ec99736bbbb7041c6efc"
-  "bare-foundation https://github.com/holepunchto/bare-foundation 147774bdc4e39815be46ce40b336b2d59a5f38e8"
-  "bare-switch-core https://github.com/holepunchto/bare-switch-core 3668cece2788132434135df921f006d705e2cfca"
-  "hyperswarm-dht-relay https://github.com/holepunchto/hyperswarm-dht-relay 5036c4b09930228efe539a7787826fe379adb373"
+  "bare https://github.com/holepunchto/bare ae5c6af5ee5e9798e4c49dec2de3ed98f7801c6c" # v1.40.0, what bare-kit fetches
+  "libjs https://github.com/holepunchto/libjs 5a81addb7f996652d473f9d52cbfea7fb0f96ae3" # what Bare fetches
+  "libintrusive https://github.com/holepunchto/libintrusive 9f003c725fdcf014a8c922939e91c10892c34bd6"
+  "bare-kit https://github.com/holepunchto/bare-kit bfc470915759671a88fe3d2d092ed0c960fe2791"             # v3.5.1
+  "bare-kit-swift https://github.com/holepunchto/bare-kit-swift c139e627da8ea29cd00c2774db27cfaa5927dd54" # v2.6.0
+  "sodium-native https://github.com/holepunchto/sodium-native eae44ebeda8af73c935d2eadb00d2970f279c5bf"   # main after v5.2.2, on libnapish
+  "bare-foundation https://github.com/holepunchto/bare-foundation 147774bdc4e39815be46ce40b336b2d59a5f38e8" # v0.1.1
+  "bare-switch-core https://github.com/holepunchto/bare-switch-core 3668cece2788132434135df921f006d705e2cfca" # v1.3.0
 )
 
-LIBQJSNG=8f1063161a1d66ea870d1590bf460b7916f21da8 # holepunchto/libqjsng, QuickJS-NG 0.18.0
+LIBQJSNG=b0e1b83407b8e467d22233a82ff8b69294eea863 # holepunchto/libqjsng, QuickJS-NG 0.18.0
 
-TARGETS=("watchos-arm64_32:arm64_32:" "watchos-arm64:arm64:" "watchos-arm64-simulator:arm64:--simulator")
+TARGETS=("watchos-arm64-32:arm64-32:" "watchos-arm64:arm64:" "watchos-arm64-simulator:arm64:--simulator")
 
 SIMULATOR="Apple Watch Series 11 (46mm)"
 
@@ -105,16 +99,14 @@ step_sources() {
 step_deps() {
   log "deps"
   npm_install "$ROOT"
-  npm_overlay "$ROOT" cmake-toolchains bare-addon-resolve bare-link bare-pack bare-foundation bare-switch-core \
-    hyperswarm-dht-relay
+  npm_overlay "$ROOT" bare-foundation bare-switch-core
 
   (cd "$VENDOR/libjs" && npm install --no-save --ignore-scripts --allow-git=none --no-audit --no-fund --loglevel=error)
   npm_ci "$VENDOR/bare"
-  npm_overlay "$VENDOR/bare" cmake-bare cmake-napi bare-addon-resolve
+  npm_overlay "$VENDOR/bare" cmake-napi
   npm_ci "$VENDOR/bare-kit"
-  npm_overlay "$VENDOR/bare-kit" cmake-bare cmake-napi bare-addon-resolve
+  npm_overlay "$VENDOR/bare-kit" cmake-napi
   npm_install "$VENDOR/bare-kit-swift"
-  npm_overlay "$VENDOR/bare-kit-swift" cmake-bare
 }
 
 step_barekit() {
@@ -130,13 +122,13 @@ step_barekit() {
     -D "FETCHCONTENT_SOURCE_DIR_GITHUB+HOLEPUNCHTO+LIBINTRUSIVE=$VENDOR/libintrusive" \
     -D "BARE_ENGINE=github:holepunchto/libqjsng#$LIBQJSNG"
 
-  # holepunchto/actions/create-xcframework, as patches/actions groups the targets.
+  # As holepunchto/actions/create-xcframework does.
   local prefix="$src/prebuilds" output="$src/BareKit.xcframework" temp="$src/build/xcframework" args=()
   rm -rf "$output" "$temp"
-  for group in $(ls "$prefix" | sed -E 's/-(arm64_32|arm64|x64)//' | sort -u); do
+  for group in $(ls "$prefix" | sed -E 's/-(arm64-32|arm64|x64)//' | sort -u); do
     local framework="$temp/$group/BareKit.framework" binaries=()
     for target in $(ls "$prefix"); do
-      if [ "$(echo "$target" | sed -E 's/-(arm64_32|arm64|x64)//')" = "$group" ]; then
+      if [ "$(echo "$target" | sed -E 's/-(arm64-32|arm64|x64)//')" = "$group" ]; then
         if [ ! -d "$framework" ]; then
           mkdir -p "$(dirname "$framework")"
           cp -R "$prefix/$target/BareKit.framework" "$framework"
@@ -145,6 +137,9 @@ step_barekit() {
       fi
     done
     lipo -create -output "$framework/BareKit" "${binaries[@]}"
+    if [ -f "$framework/BareKit.tbd" ]; then
+      xcrun tapi stubify --filetype=tbd-v5 "$framework/BareKit" -o "$framework/BareKit.tbd"
+    fi
     args+=(-framework "$framework")
   done
   xcodebuild -create-xcframework -output "$output" "${args[@]}"
@@ -156,12 +151,11 @@ step_addons() {
   local src
 
   npm_install "$VENDOR/sodium-native"
-  npm_overlay "$VENDOR/sodium-native" cmake-bare cmake-napi
+  npm_overlay "$VENDOR/sodium-native" cmake-napi
   prebuild "$VENDOR/sodium-native"
   cp -R "$VENDOR"/sodium-native/prebuilds/watchos-* "$ROOT/node_modules/sodium-native/prebuilds/"
 
   npm_install "$VENDOR/bare-foundation"
-  npm_overlay "$VENDOR/bare-foundation" cmake-bare
   prebuild "$VENDOR/bare-foundation"
   mkdir -p "$ROOT/node_modules/bare-foundation/prebuilds"
   cp -R "$VENDOR"/bare-foundation/prebuilds/watchos-* "$ROOT/node_modules/bare-foundation/prebuilds/"
@@ -174,7 +168,7 @@ step_addons() {
     mkdir -p "$VENDOR/addons"
     cp -R "$ROOT/node_modules/$name" "$src"
     npm_install "$src"
-    npm_overlay "$src" cmake-bare cmake-napi
+    npm_overlay "$src" cmake-napi
     prebuild "$src"
     cp -R "$src"/prebuilds/watchos-* "$ROOT/node_modules/$name/prebuilds/"
   done

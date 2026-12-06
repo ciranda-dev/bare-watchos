@@ -1,4 +1,4 @@
-From be5553bcf3956e9815e1cfd26e87f7a0aa2dd265 Mon Sep 17 00:00:00 2001
+From 1417bbbbeb9a5140c35714f4e76453990d2de3dc Mon Sep 17 00:00:00 2001
 From: Daniel de Souza Neris <danielneris01@gmail.com>
 Date: Sat, 7 Nov 2026 14:11:42 +0700
 Subject: [PATCH] feat: build for `watchos`
@@ -8,7 +8,7 @@ Subject: [PATCH] feat: build for `watchos`
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 5f9e344..3d7b2e8 100644
+index 155579f..bf49365 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -72,7 +72,7 @@ target_compile_definitions(
@@ -20,7 +20,7 @@ index 5f9e344..3d7b2e8 100644
    target_compile_definitions(
      sodium
      PRIVATE
-@@ -100,7 +100,7 @@ if(target MATCHES "darwin|ios")
+@@ -101,7 +101,7 @@ if(target MATCHES "darwin|ios")
        HAVE_WEAK_SYMBOLS=1
    )
  
@@ -29,3 +29,6 @@ index 5f9e344..3d7b2e8 100644
      target_compile_definitions(
        sodium
        PRIVATE
+-- 
+2.53.0
+

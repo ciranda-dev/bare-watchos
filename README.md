@@ -2,10 +2,10 @@
 
 A peer-to-peer **shared switch** for watchOS - the watch shell over [bare-switch-core](https://github.com/holepunchto/bare-switch-core), the same core behind [bare-ios](https://github.com/holepunchto/bare-ios) and [bare-macos](https://github.com/holepunchto/bare-macos). Flip the switch on the watch and it flips on every other copy, and back. A worklet runs the switch on a thread of its own through [bare-kit-swift](https://github.com/holepunchto/bare-kit-swift), on QuickJS-NG ([libqjsng](https://github.com/holepunchto/libqjsng)), as V8 doesn't run on watchOS.
 
-A watch gives an app no sockets, only `URLSession`, so the worklet reaches the DHT through a relay over plain HTTP: [`@hyperswarm/dht-relay`](https://github.com/holepunchto/hyperswarm-dht-relay) over [`@ciranda/dht-relay-http`](https://github.com/ciranda-dev/dht-relay-http), with `URLSession` from [bare-foundation](https://github.com/holepunchto/bare-foundation). The relay never holds a key (`custodial: false`): Noise runs end to end between the watch and its peers, and the relay forwards ciphertext. A relayed node can connect to peers but not accept them, so the watch joins the topic as a client and finds the peers that announce it, such as bare-ios, bare-macos or `peer.js`. When the relay goes away, the watch joins again through it every 5 seconds.
+A watch gives an app no sockets, only `URLSession`, so the worklet reaches the DHT through a relay over plain HTTP: [`@hyperswarm/dht-relay`](https://github.com/ciranda-dev/hyperswarm-dht-relay) over [`@ciranda/dht-relay-http`](https://github.com/ciranda-dev/dht-relay-http), with `URLSession` from [bare-foundation](https://github.com/holepunchto/bare-foundation). The relay never holds a key (`custodial: false`): Noise runs end to end between the watch and its peers, and the relay forwards ciphertext. A relayed node can connect to peers but not accept them, so the watch joins the topic as a client and finds the peers that announce it, such as bare-ios, bare-macos or `peer.js`. When the relay goes away, the watch joins again through it every 5 seconds.
 
 > [!NOTE]
-> `@hyperswarm/dht-relay` was archived by Holepunch on 2026-10-15 and is marked experimental. The four fixes this carries for it in [`patches/hyperswarm-dht-relay`](patches/hyperswarm-dht-relay) have no upstream to go to while it stays archived.
+> Holepunch archived `@hyperswarm/dht-relay` on 2026-10-15, marked experimental. This builds from Ciranda's fork, [ciranda-dev/hyperswarm-dht-relay](https://github.com/ciranda-dev/hyperswarm-dht-relay), with four fixes a relayed client needs: it drops the keep-alives of its peers when it holds no custody, leaves no unhandled rejection when its stream fails to open, gives its streams a round trip time, and reads as destroyed only once it is.
 
 ## Building
 
@@ -42,20 +42,15 @@ Press enter in `peer.js` and the switch flips on the watch, flip it on the watch
 
 ## Patches
 
-Bare supports watchOS upstream since [v1.37.1](https://github.com/holepunchto/bare/releases/tag/v1.37.1), and so do cmake-toolchains, cmake-bare, bare-addon-resolve, bare-link and bare-pack. `build.sh` still pins the commits from before that, so it carries the patches below, each on top of the commit it pins; moving the pins to the upstream releases drops the ones marked upstream.
+`build.sh` builds from Bare v1.40.0, bare-kit v3.5.1 and bare-kit-swift v2.6.0, with QuickJS-NG 0.18.0 from libqjsng. Bare supports watchOS upstream since [v1.37.1](https://github.com/holepunchto/bare/releases/tag/v1.37.1), and so do cmake-toolchains, cmake-bare, bare-addon-resolve, bare-link and bare-pack, which come from npm as released. [`patches/`](patches) carries what upstream still lacks, each on top of the commit `build.sh` pins:
 
-- **cmake-toolchains** (upstream): toolchains for `watchos-arm64_32`, `watchos-arm64` and `watchos-arm64-simulator`.
-- **cmake-bare** (upstream), **cmake-napi**: `watchos` as a platform and `arm64_32` as an architecture.
 - **libuv** (v1.53.0): the `uv_spawn()` stub of tvOS and watchOS compiles again.
-- **bare** (v1.36.2, upstream): `watchos` for `Bare.platform` and `arm64_32` for `Bare.arch` (upstream names it `arm64-32`).
-- **bare-kit**: the iOS suspension is built for iOS only.
-- **bare-kit-swift**: watchOS in its package and its CMake build.
-- **bare-addon-resolve**, **bare-link**, **bare-pack** (upstream): addons resolved, linked and packed for watchOS, with a `watchos` preset.
-- **sodium-native**: builds for watchOS.
-- **bare-foundation**: `URLSession` data tasks, cancelled when Bare exits with one in flight.
-- **bare-switch-core**: a session can join as a client only, and the Swift spec builds again with bare-rpc-swift 1.
-- **hyperswarm-dht-relay**: a client without custody drops the keep-alives of its peers, leaves no unhandled rejection when its stream fails to open, gives its streams a round trip time, and reads as destroyed only once it is.
-- **actions**: `create-xcframework` groups `arm64_32` with its platform. `build.sh` does the same itself.
+- **cmake-napi** (v1.5.0): `watchos` as a platform and `arm64-32` as an architecture, as in cmake-bare.
+- **bare-kit** (v3.5.1): the iOS suspension is built for iOS only.
+- **bare-kit-swift** (v2.6.0): watchOS in its package and its CMake build.
+- **sodium-native** (main after v5.2.2, which builds its Node addon on libnapish): builds for watchOS.
+- **bare-foundation** (v0.1.1): `URLSession` data tasks, cancelled when Bare exits with one in flight.
+- **bare-switch-core** (v1.3.0): a session can join as a client only, and the Swift spec builds again with bare-rpc-swift 1.
 
 ## License
 
