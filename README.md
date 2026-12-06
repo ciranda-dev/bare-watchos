@@ -42,15 +42,15 @@ Press enter in `peer.js` and the switch flips on the watch, flip it on the watch
 
 ## Patches
 
-watchOS isn't supported upstream yet. These patches make up the difference, each on top of the commit `build.sh` pins, and are offered upstream:
+Bare supports watchOS upstream since [v1.37.1](https://github.com/holepunchto/bare/releases/tag/v1.37.1), and so do cmake-toolchains, cmake-bare, bare-addon-resolve, bare-link and bare-pack. `build.sh` still pins the commits from before that, so it carries the patches below, each on top of the commit it pins; moving the pins to the upstream releases drops the ones marked upstream.
 
-- **cmake-toolchains**: toolchains for `watchos-arm64_32`, `watchos-arm64` and `watchos-arm64-simulator`.
-- **cmake-bare**, **cmake-napi**: `watchos` as a platform and `arm64_32` as an architecture.
+- **cmake-toolchains** (upstream): toolchains for `watchos-arm64_32`, `watchos-arm64` and `watchos-arm64-simulator`.
+- **cmake-bare** (upstream), **cmake-napi**: `watchos` as a platform and `arm64_32` as an architecture.
 - **libuv** (v1.53.0): the `uv_spawn()` stub of tvOS and watchOS compiles again.
-- **bare** (v1.36.2): `watchos` for `Bare.platform` and `arm64_32` for `Bare.arch`.
+- **bare** (v1.36.2, upstream): `watchos` for `Bare.platform` and `arm64_32` for `Bare.arch` (upstream names it `arm64-32`).
 - **bare-kit**: the iOS suspension is built for iOS only.
 - **bare-kit-swift**: watchOS in its package and its CMake build.
-- **bare-addon-resolve**, **bare-link**, **bare-pack**: addons resolved, linked and packed for watchOS, with a `watchos` preset.
+- **bare-addon-resolve**, **bare-link**, **bare-pack** (upstream): addons resolved, linked and packed for watchOS, with a `watchos` preset.
 - **sodium-native**: builds for watchOS.
 - **bare-foundation**: `URLSession` data tasks, cancelled when Bare exits with one in flight.
 - **bare-switch-core**: a session can join as a client only, and the Swift spec builds again with bare-rpc-swift 1.
