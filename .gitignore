@@ -6,3 +6,4 @@ Info.plist
 *.bundle
 *.xcodeproj
 vendor/
+xcuserdata/

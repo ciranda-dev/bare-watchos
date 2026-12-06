@@ -1,5 +1,9 @@
 # Results
 
+> [!NOTE]
+> These runs predate the move to Bare v1.40.0, its upstream watchOS support and `@ciranda/dht-relay`: the versions,
+> pins and patches below are those of November 2026. The build today is the README's.
+
 Measured on 2026-11-07 on one Mac, in the simulator, and on 2026-11-10 on a real Apple Watch, once (see
 [On a real watch](#on-a-real-watch)).
 

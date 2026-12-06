@@ -9,6 +9,8 @@ A watch gives an app no sockets, only `URLSession`, so the worklet reaches the D
 
 ## Building
 
+Needs macOS with Xcode (the watchOS and watchOS Simulator SDKs), git, Node with npm, and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
 ```sh
 ./build.sh
 ```
@@ -51,6 +53,10 @@ Press enter in `peer.js` and the switch flips on the watch, flip it on the watch
 - **sodium-native** (main after v5.2.2, which builds its Node addon on libnapish): builds for watchOS.
 - **bare-foundation** (v0.1.1): `URLSession` data tasks, cancelled when Bare exits with one in flight.
 - **bare-switch-core** (v1.3.0): a session can join as a client only, and the Swift spec builds again with bare-rpc-swift 1.
+
+## Results
+
+[`RESULTS.md`](RESULTS.md) has the runs of November 2026, in the simulator and on a real Apple Watch, with the pins and patches of that time (Bare v1.36.2, `@hyperswarm/dht-relay`).
 
 ## License
 
