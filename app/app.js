@@ -1,5 +1,5 @@
 const Hyperswarm = require('hyperswarm')
-const DHT = require('@hyperswarm/dht-relay')
+const DHT = require('@ciranda/dht-relay')
 const Stream = require('@ciranda/dht-relay-http')
 const { URLSession, URLRequest } = require('bare-foundation')
 const Session = require('bare-switch-core/session')
