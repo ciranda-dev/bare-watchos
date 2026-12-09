@@ -18,8 +18,8 @@
   },
   "homepage": "https://github.com/ciranda-dev/bare-watchos#readme",
   "dependencies": {
-    "@ciranda/dht-relay": "github:ciranda-dev/hyperswarm-dht-relay#5b5afd2",
-    "@ciranda/dht-relay-http": "github:ciranda-dev/dht-relay-http#8b3ac90",
+    "@ciranda/dht-relay": "github:ciranda-dev/hyperswarm-dht-relay#db6a5de",
+    "@ciranda/dht-relay-http": "github:ciranda-dev/dht-relay-http#abdab38",
     "bare-foundation": "^0.1.1",
     "bare-switch-core": "^1.3.0",
     "hyperswarm": "^4.17.2"
