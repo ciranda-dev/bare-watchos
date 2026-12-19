@@ -88,7 +88,7 @@ step_sources() {
 
     git -C "$dir" fetch --quiet --depth 1 origin "$commit"
     git -C "$dir" reset --quiet --hard "$commit"
-    git -C "$dir" clean --quiet -fd
+    git -C "$dir" clean --quiet -fdx
 
     for patch in "$ROOT/patches/$name"/*.patch; do
       if [ -f "$patch" ]; then git -C "$dir" apply "$patch"; fi
