@@ -44,12 +44,12 @@ Press enter in `peer.js` and the switch flips on the watch, flip it on the watch
 
 ## Patches
 
-`build.sh` builds from Bare v1.40.0, bare-kit v3.5.1 and bare-kit-swift v2.6.0, with QuickJS-NG 0.18.0 from libqjsng. Bare supports watchOS upstream since [v1.37.1](https://github.com/holepunchto/bare/releases/tag/v1.37.1), and so do cmake-toolchains, cmake-bare, bare-addon-resolve, bare-link and bare-pack, which come from npm as released. [`patches/`](patches) carries what upstream still lacks, each on top of the commit `build.sh` pins:
+`build.sh` builds from Bare v1.40.2, bare-kit v3.5.2 and bare-kit-swift v2.6.1, with QuickJS-NG 0.18.0 from libqjsng. Bare supports watchOS upstream since [v1.37.1](https://github.com/holepunchto/bare/releases/tag/v1.37.1), and so do cmake-toolchains, cmake-bare, bare-addon-resolve, bare-link and bare-pack, which come from npm as released. [`patches/`](patches) carries what upstream still lacks, each on top of the commit `build.sh` pins:
 
 - **libuv** (v1.53.0): the `uv_spawn()` stub of tvOS and watchOS compiles again.
 - **cmake-napi** (v1.5.0): `watchos` as a platform and `arm64-32` as an architecture, as in cmake-bare.
-- **bare-kit** (v3.5.1): the iOS suspension is built for iOS only.
-- **bare-kit-swift** (v2.6.0): watchOS in its package and its CMake build.
+- **bare-kit** (v3.5.2): the iOS suspension is built for iOS only.
+- **bare-kit-swift** (v2.6.1): watchOS in its package and its CMake build.
 - **sodium-native** (main after v5.2.2, which builds its Node addon on libnapish): builds for watchOS.
 - **bare-foundation** (v0.1.1): `URLSession` data tasks, cancelled when Bare exits with one in flight.
 - **bare-switch-core** (v1.3.0): a session can join as a client only, and the Swift spec builds again with bare-rpc-swift 1.
