@@ -185,6 +185,17 @@ xcode() { # sdk destination settings...
 
 step_app() {
   log "app"
+  local f
+  rm -rf "$ROOT"/app/addons/*.xcframework
+  (cd "$ROOT" && node_modules/.bin/bare-link --host watchos-arm64-32 --host watchos-arm64 \
+    --host watchos-arm64-simulator --xcframework --out app/addons app/app.js)
+  # The project embeds the frameworks of the versions npm resolved, so it is generated after them
+  {
+    echo "targets:"
+    echo "  App:"
+    echo "    dependencies:"
+    for f in "$ROOT"/app/addons/*.xcframework; do echo "      - framework: $(basename "$f")"; done
+  } > "$ROOT/app/addons/addons.yml"
   (cd "$ROOT" && xcodegen generate --quiet)
   xcode watchsimulator "platform=watchOS Simulator,name=$SIMULATOR"
   xcode watchos "generic/platform=watchOS" CODE_SIGNING_ALLOWED=NO
