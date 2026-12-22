@@ -25,16 +25,16 @@ VENDOR="$ROOT/vendor"
 
 # name url commit
 REPOS=(
-  "cmake-napi https://github.com/holepunchto/cmake-napi b823de16eefe81be000400db3ddb687bcdc51e4e" # v1.5.0
+  "cmake-napi https://github.com/holepunchto/cmake-napi 4d7d7d7a7b53547a34b512881005d24bae2e494a" # v1.5.0
   "libuv https://github.com/libuv/libuv 840404ce8ba7cc0204be52389a6cfff9f2c90fb6"   # v1.53.0, what Bare fetches
-  "bare https://github.com/holepunchto/bare 17be6c2b367851d25c11ba0d9ca01e478c98dca7" # v1.40.2 (bare-kit fetches v1.40.1)
+  "bare https://github.com/holepunchto/bare 9c6ddfb9ee9af4a92d419862972ffdb763d0ee6b" # v1.40.2 (bare-kit fetches v1.40.1)
   "libjs https://github.com/holepunchto/libjs c2e87e6e4a3cc808b3702285222c4c494059a397" # what Bare fetches
   "libintrusive https://github.com/holepunchto/libintrusive 9f003c725fdcf014a8c922939e91c10892c34bd6"
-  "bare-kit https://github.com/holepunchto/bare-kit 06475c1e1241299493d541684fa27640e5c38c08"             # v3.5.2
-  "bare-kit-swift https://github.com/holepunchto/bare-kit-swift decd4509c6fc6928d13351f82aa3985826594ca2" # v2.6.1
+  "bare-kit https://github.com/holepunchto/bare-kit 55e2905b713e9173eadf27c34e95b8deae5cff38"             # v3.5.2
+  "bare-kit-swift https://github.com/holepunchto/bare-kit-swift 43785e7b1fef519bb8bad26580e855e21c5d235b" # v2.6.1
   "sodium-native https://github.com/holepunchto/sodium-native eae44ebeda8af73c935d2eadb00d2970f279c5bf"   # main after v5.2.2, on libnapish
-  "bare-foundation https://github.com/holepunchto/bare-foundation 147774bdc4e39815be46ce40b336b2d59a5f38e8" # v0.1.1
-  "bare-switch-core https://github.com/holepunchto/bare-switch-core 3668cece2788132434135df921f006d705e2cfca" # v1.3.0
+  "bare-foundation https://github.com/holepunchto/bare-foundation 649d6146ee910293cf794cd38d22d06a72354053" # v0.1.1
+  "bare-switch-core https://github.com/holepunchto/bare-switch-core bf8261d9d31f6a5f079de983091d99da10a1ab9d" # v1.3.0
 )
 
 LIBQJSNG=b0e1b83407b8e467d22233a82ff8b69294eea863 # holepunchto/libqjsng, QuickJS-NG 0.18.0
