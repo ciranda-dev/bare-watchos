@@ -154,7 +154,7 @@ step_addons() {
   pinned=$(node -p "require('$VENDOR/sodium-native/package.json').version")
   resolved=$(node -p "require('$ROOT/node_modules/sodium-native/package.json').version")
   if [ "$pinned" != "$resolved" ]; then
-    echo "sodium-native: build.sh pins $pinned, npm resolved $resolved" >&2
+    echo "sodium-native: build.sh pins $pinned, npm resolved $resolved: pin v$resolved in build.sh" >&2
     exit 1
   fi
 
