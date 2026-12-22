@@ -218,7 +218,11 @@ step_app() {
 step_run() {
   log "run"
   local udid app="$ROOT/build/DerivedData/Build/Products/Debug-watchsimulator/App.app"
-  udid=$(xcrun simctl list devices available | grep -F "    $SIMULATOR (" | grep -oE '[0-9A-F-]{36}' | head -1)
+  udid=$(xcrun simctl list devices available | grep -F "    $SIMULATOR (" | grep -oE '[0-9A-F-]{36}' | head -1) || true
+  if [ -z "$udid" ]; then
+    echo "no available simulator named $SIMULATOR" >&2
+    exit 1
+  fi
   xcrun simctl bootstatus "$udid" -b > /dev/null
   xcrun simctl install "$udid" "$app"
   xcrun simctl launch --console-pty --terminate-running-process "$udid" dev.ciranda.bare.watchos \
