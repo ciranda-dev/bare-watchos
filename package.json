@@ -26,7 +26,7 @@
   },
   "devDependencies": {
     "bare-link": "^5.0.0",
-    "bare-make": "2.1.2",
+    "bare-make": "2.2.0",
     "bare-pack": "^3.4.0",
     "cmake-toolchains": "2.4.2",
     "llvm-runtime": "23.1.6-1",
