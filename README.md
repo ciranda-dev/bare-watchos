@@ -25,6 +25,8 @@ BARE_KIT_LOCAL=1 xcodebuild -scheme App -destination 'platform=watchOS Simulator
 
 The scheme's pre-actions link the native addons (`bare-link`) and pack the worklet (`app/app.js` -> `app.bundle`). The project embeds the addon frameworks that `app/addons/addons.yml` lists, which `./build.sh app` writes after linking them, so run it again when npm resolves a new version of an addon.
 
+`SIMULATOR` names the simulator `./build.sh app` and `./build.sh run` use, `Apple Watch Series 11 (46mm)` by default.
+
 The `RELAY_URL` build setting names the relay, `http://localhost:49443` by default. The app allows plain HTTP only to this computer (`NSAllowsLocalNetworking`), so a watch needs the relay over HTTPS:
 
 ```sh

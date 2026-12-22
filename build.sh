@@ -41,7 +41,7 @@ LIBQJSNG=b0e1b83407b8e467d22233a82ff8b69294eea863 # holepunchto/libqjsng, QuickJ
 
 TARGETS=("watchos-arm64-32:arm64-32:" "watchos-arm64:arm64:" "watchos-arm64-simulator:arm64:--simulator")
 
-SIMULATOR="Apple Watch Series 11 (46mm)"
+SIMULATOR="${SIMULATOR:-Apple Watch Series 11 (46mm)}"
 
 log() { printf '\n== %s\n' "$*"; }
 
