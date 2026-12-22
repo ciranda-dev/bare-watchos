@@ -194,7 +194,7 @@ xcode() { # sdk destination settings...
 step_app() {
   log "app"
   local f
-  rm -rf "$ROOT"/app/addons/*.xcframework
+  rm -rf "$ROOT"/app/addons/*.xcframework "$ROOT/app/addons/addons.yml"
   (cd "$ROOT" && node_modules/.bin/bare-link --host watchos-arm64-32 --host watchos-arm64 \
     --host watchos-arm64-simulator --xcframework --out app/addons app/app.js)
   for f in sodium-native bare-foundation bare-inspect bare-type udx-native; do
