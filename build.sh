@@ -32,7 +32,7 @@ REPOS=(
   "libintrusive https://github.com/holepunchto/libintrusive 9f003c725fdcf014a8c922939e91c10892c34bd6"
   "bare-kit https://github.com/holepunchto/bare-kit 55e2905b713e9173eadf27c34e95b8deae5cff38"             # v3.5.2
   "bare-kit-swift https://github.com/holepunchto/bare-kit-swift 43785e7b1fef519bb8bad26580e855e21c5d235b" # v2.6.1
-  "sodium-native https://github.com/holepunchto/sodium-native eae44ebeda8af73c935d2eadb00d2970f279c5bf"   # main after v5.2.2, on libnapish
+  "sodium-native https://github.com/holepunchto/sodium-native 3eb096c7f4560ac5e63b2f0362d60a8b01f2265a"   # v5.3.0
   "bare-foundation https://github.com/holepunchto/bare-foundation 649d6146ee910293cf794cd38d22d06a72354053" # v0.1.1
   "bare-switch-core https://github.com/holepunchto/bare-switch-core bf8261d9d31f6a5f079de983091d99da10a1ab9d" # v1.3.0
 )

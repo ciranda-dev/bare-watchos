@@ -50,7 +50,7 @@ Press enter in `peer.js` and the switch flips on the watch, flip it on the watch
 - **cmake-napi** (v1.5.0): `watchos` as a platform and `arm64-32` as an architecture, as in cmake-bare.
 - **bare-kit** (v3.5.2): the iOS suspension is built for iOS only.
 - **bare-kit-swift** (v2.6.1): watchOS in its package and its CMake build.
-- **sodium-native** (main after v5.2.2, which builds its Node addon on libnapish): builds for watchOS.
+- **sodium-native** (v5.3.0): builds for watchOS.
 - **bare-foundation** (v0.1.1): `URLSession` data tasks, cancelled when Bare exits with one in flight.
 - **bare-switch-core** (v1.3.0): a session can join as a client only, and the Swift spec builds again with bare-rpc-swift 1.
 
