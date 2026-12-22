@@ -150,7 +150,7 @@ step_addons() {
   log "addons"
   local src pinned resolved
 
-  # The prebuild goes into the package npm resolved, so both must be the same version
+  # The prebuild goes into the package npm resolved, so both must be the same version.
   pinned=$(node -p "require('$VENDOR/sodium-native/package.json').version")
   resolved=$(node -p "require('$ROOT/node_modules/sodium-native/package.json').version")
   if [ "$pinned" != "$resolved" ]; then
@@ -197,7 +197,13 @@ step_app() {
   rm -rf "$ROOT"/app/addons/*.xcframework
   (cd "$ROOT" && node_modules/.bin/bare-link --host watchos-arm64-32 --host watchos-arm64 \
     --host watchos-arm64-simulator --xcframework --out app/addons app/app.js)
-  # The project embeds the frameworks of the versions npm resolved, so it is generated after them
+  for f in sodium-native bare-foundation bare-inspect bare-type udx-native; do
+    if ! compgen -G "$ROOT/app/addons/$f.*.xcframework" > /dev/null; then
+      echo "bare-link linked no $f: run ./build.sh addons" >&2
+      exit 1
+    fi
+  done
+  # The project embeds the frameworks of the versions npm resolved, so it is generated after them.
   {
     echo "targets:"
     echo "  App:"
