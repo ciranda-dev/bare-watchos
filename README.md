@@ -23,7 +23,9 @@ Then build again or open it in Xcode, launched from a shell with `BARE_KIT_LOCAL
 BARE_KIT_LOCAL=1 xcodebuild -scheme App -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)' build
 ```
 
-The scheme's pre-actions link the native addons (`bare-link`) and pack the worklet (`app/app.js` -> `app.bundle`).
+The scheme's pre-actions link the native addons (`bare-link`) and pack the worklet (`app/app.js` -> `app.bundle`). The project embeds the addon frameworks that `app/addons/addons.yml` lists, which `./build.sh app` writes after linking them, so run it again when npm resolves a new version of an addon.
+
+`SIMULATOR` names the simulator `./build.sh app` and `./build.sh run` use, `Apple Watch Series 11 (46mm)` by default.
 
 The `RELAY_URL` build setting names the relay, `http://localhost:49443` by default. The app allows plain HTTP only to this computer (`NSAllowsLocalNetworking`), so a watch needs the relay over HTTPS:
 
@@ -44,19 +46,18 @@ Press enter in `peer.js` and the switch flips on the watch, flip it on the watch
 
 ## Patches
 
-`build.sh` builds from Bare v1.40.2, bare-kit v3.5.2 and bare-kit-swift v2.6.1, with QuickJS-NG 0.18.0 from libqjsng. Bare supports watchOS upstream since [v1.37.1](https://github.com/holepunchto/bare/releases/tag/v1.37.1), and so do cmake-toolchains, cmake-bare, bare-addon-resolve, bare-link and bare-pack, which come from npm as released. [`patches/`](patches) carries what upstream still lacks, each on top of the commit `build.sh` pins:
+`build.sh` builds from Bare v1.40.2, bare-kit v3.5.2 and bare-kit-swift v2.6.1, at the commits their tags name, with QuickJS-NG 0.18.0 from libqjsng. Bare supports watchOS upstream since [v1.37.1](https://github.com/holepunchto/bare/releases/tag/v1.37.1), and so do cmake-toolchains, cmake-bare, bare-addon-resolve, bare-link and bare-pack, which come from npm as released, and bare-kit v3.5.2 builds for watchOS as it is. [`patches/`](patches) carries what upstream still lacks, each on top of the commit `build.sh` pins:
 
 - **libuv** (v1.53.0): the `uv_spawn()` stub of tvOS and watchOS compiles again.
 - **cmake-napi** (v1.5.0): `watchos` as a platform and `arm64-32` as an architecture, as in cmake-bare.
-- **bare-kit** (v3.5.2): the iOS suspension is built for iOS only.
 - **bare-kit-swift** (v2.6.1): watchOS in its package and its CMake build.
-- **sodium-native** (main after v5.2.2, which builds its Node addon on libnapish): builds for watchOS.
+- **sodium-native** (v5.3.0): builds for watchOS.
 - **bare-foundation** (v0.1.1): `URLSession` data tasks, cancelled when Bare exits with one in flight.
 - **bare-switch-core** (v1.3.0): a session can join as a client only, and the Swift spec builds again with bare-rpc-swift 1.
 
 ## Results
 
-[`RESULTS.md`](RESULTS.md) has the runs of November 2026, in the simulator and on a real Apple Watch, with the pins and patches of that time (Bare v1.36.2, `@hyperswarm/dht-relay`).
+[`RESULTS.md`](RESULTS.md) has a run of this build in the simulator on 2026-12-22, and the runs of November 2026, in the simulator and on a real Apple Watch, with the pins and patches of that time (Bare v1.36.2, `@hyperswarm/dht-relay`).
 
 ## License
 

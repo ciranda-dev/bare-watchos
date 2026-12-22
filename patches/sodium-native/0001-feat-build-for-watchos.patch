@@ -8,7 +8,7 @@ Subject: [PATCH] feat: build for `watchos`
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 155579f..bf49365 100644
+index 3e5e58e..5aad2bc 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -72,7 +72,7 @@ target_compile_definitions(

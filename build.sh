@@ -25,23 +25,23 @@ VENDOR="$ROOT/vendor"
 
 # name url commit
 REPOS=(
-  "cmake-napi https://github.com/holepunchto/cmake-napi b823de16eefe81be000400db3ddb687bcdc51e4e" # v1.5.0
+  "cmake-napi https://github.com/holepunchto/cmake-napi 4d7d7d7a7b53547a34b512881005d24bae2e494a" # v1.5.0
   "libuv https://github.com/libuv/libuv 840404ce8ba7cc0204be52389a6cfff9f2c90fb6"   # v1.53.0, what Bare fetches
-  "bare https://github.com/holepunchto/bare 17be6c2b367851d25c11ba0d9ca01e478c98dca7" # v1.40.2 (bare-kit fetches v1.40.1)
+  "bare https://github.com/holepunchto/bare 9c6ddfb9ee9af4a92d419862972ffdb763d0ee6b" # v1.40.2 (bare-kit fetches v1.40.1)
   "libjs https://github.com/holepunchto/libjs c2e87e6e4a3cc808b3702285222c4c494059a397" # what Bare fetches
   "libintrusive https://github.com/holepunchto/libintrusive 9f003c725fdcf014a8c922939e91c10892c34bd6"
-  "bare-kit https://github.com/holepunchto/bare-kit 06475c1e1241299493d541684fa27640e5c38c08"             # v3.5.2
-  "bare-kit-swift https://github.com/holepunchto/bare-kit-swift decd4509c6fc6928d13351f82aa3985826594ca2" # v2.6.1
-  "sodium-native https://github.com/holepunchto/sodium-native eae44ebeda8af73c935d2eadb00d2970f279c5bf"   # main after v5.2.2, on libnapish
-  "bare-foundation https://github.com/holepunchto/bare-foundation 147774bdc4e39815be46ce40b336b2d59a5f38e8" # v0.1.1
-  "bare-switch-core https://github.com/holepunchto/bare-switch-core 3668cece2788132434135df921f006d705e2cfca" # v1.3.0
+  "bare-kit https://github.com/holepunchto/bare-kit 55e2905b713e9173eadf27c34e95b8deae5cff38"             # v3.5.2
+  "bare-kit-swift https://github.com/holepunchto/bare-kit-swift 43785e7b1fef519bb8bad26580e855e21c5d235b" # v2.6.1
+  "sodium-native https://github.com/holepunchto/sodium-native 3eb096c7f4560ac5e63b2f0362d60a8b01f2265a"   # v5.3.0
+  "bare-foundation https://github.com/holepunchto/bare-foundation 649d6146ee910293cf794cd38d22d06a72354053" # v0.1.1
+  "bare-switch-core https://github.com/holepunchto/bare-switch-core bf8261d9d31f6a5f079de983091d99da10a1ab9d" # v1.3.0
 )
 
 LIBQJSNG=b0e1b83407b8e467d22233a82ff8b69294eea863 # holepunchto/libqjsng, QuickJS-NG 0.18.0
 
 TARGETS=("watchos-arm64-32:arm64-32:" "watchos-arm64:arm64:" "watchos-arm64-simulator:arm64:--simulator")
 
-SIMULATOR="Apple Watch Series 11 (46mm)"
+SIMULATOR="${SIMULATOR:-Apple Watch Series 11 (46mm)}"
 
 log() { printf '\n== %s\n' "$*"; }
 
@@ -148,7 +148,15 @@ step_barekit() {
 
 step_addons() {
   log "addons"
-  local src
+  local src pinned resolved
+
+  # The prebuild goes into the package npm resolved, so both must be the same version.
+  pinned=$(node -p "require('$VENDOR/sodium-native/package.json').version")
+  resolved=$(node -p "require('$ROOT/node_modules/sodium-native/package.json').version")
+  if [ "$pinned" != "$resolved" ]; then
+    echo "sodium-native: build.sh pins $pinned, npm resolved $resolved: pin the commit of v$resolved" >&2
+    exit 1
+  fi
 
   npm_install "$VENDOR/sodium-native"
   npm_overlay "$VENDOR/sodium-native" cmake-napi
@@ -185,6 +193,23 @@ xcode() { # sdk destination settings...
 
 step_app() {
   log "app"
+  local f
+  rm -rf "$ROOT"/app/addons/*.xcframework "$ROOT/app/addons/addons.yml"
+  (cd "$ROOT" && node_modules/.bin/bare-link --host watchos-arm64-32 --host watchos-arm64 \
+    --host watchos-arm64-simulator --xcframework --out app/addons app/app.js)
+  for f in sodium-native bare-foundation bare-inspect bare-type udx-native; do
+    if ! compgen -G "$ROOT/app/addons/$f.*.xcframework" > /dev/null; then
+      echo "bare-link linked no $f: run ./build.sh addons" >&2
+      exit 1
+    fi
+  done
+  # The project embeds the frameworks of the versions npm resolved, so it is generated after them.
+  {
+    echo "targets:"
+    echo "  App:"
+    echo "    dependencies:"
+    for f in "$ROOT"/app/addons/*.xcframework; do echo "      - framework: $(basename "$f")"; done
+  } > "$ROOT/app/addons/addons.yml"
   (cd "$ROOT" && xcodegen generate --quiet)
   xcode watchsimulator "platform=watchOS Simulator,name=$SIMULATOR"
   xcode watchos "generic/platform=watchOS" CODE_SIGNING_ALLOWED=NO
@@ -193,7 +218,11 @@ step_app() {
 step_run() {
   log "run"
   local udid app="$ROOT/build/DerivedData/Build/Products/Debug-watchsimulator/App.app"
-  udid=$(xcrun simctl list devices available | grep -F "    $SIMULATOR (" | grep -oE '[0-9A-F-]{36}' | head -1)
+  udid=$(xcrun simctl list devices available | grep -F "    $SIMULATOR (" | grep -oE '[0-9A-F-]{36}' | head -1) || true
+  if [ -z "$udid" ]; then
+    echo "no available simulator named $SIMULATOR" >&2
+    exit 1
+  fi
   xcrun simctl bootstatus "$udid" -b > /dev/null
   xcrun simctl install "$udid" "$app"
   xcrun simctl launch --console-pty --terminate-running-process "$udid" dev.ciranda.bare.watchos \
