@@ -148,7 +148,15 @@ step_barekit() {
 
 step_addons() {
   log "addons"
-  local src
+  local src pinned resolved
+
+  # The prebuild goes into the package npm resolved, so both must be the same version
+  pinned=$(node -p "require('$VENDOR/sodium-native/package.json').version")
+  resolved=$(node -p "require('$ROOT/node_modules/sodium-native/package.json').version")
+  if [ "$pinned" != "$resolved" ]; then
+    echo "sodium-native: build.sh pins $pinned, npm resolved $resolved" >&2
+    exit 1
+  fi
 
   npm_install "$VENDOR/sodium-native"
   npm_overlay "$VENDOR/sodium-native" cmake-napi
