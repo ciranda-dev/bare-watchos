@@ -1,8 +1,38 @@
 # Results
 
 > [!NOTE]
-> These runs predate the move to Bare v1.40.0, its upstream watchOS support and `@ciranda/dht-relay`: the versions,
-> pins and patches below are those of November 2026. The build today is the README's.
+> The runs after the first section predate the move to Bare v1.40.0, its upstream watchOS support and
+> `@ciranda/dht-relay`: their versions, pins and patches are those of November 2026.
+
+## 2026-12-22, the build of the README
+
+Run once on one Mac, in the simulator, with the pins and patches of the README.
+
+- Mac17,2 (Apple M5), macOS 26.7.1 (25G241), Xcode 27.3 (27C47), simulator runtime watchOS 26.2 (23S303), a new
+  `Apple Watch Series 11 (46mm)` simulator made for the run. Node 26.13.1, npm 11.20.0, XcodeGen 2.46.0.
+- npm resolved `@ciranda/dht-relay` 0.5.2, `@ciranda/dht-relay-http` 0.2.1, hyperswarm 4.17.2, hyperdht 6.37.0,
+  sodium-native 5.3.0, udx-native 1.22.3, bare-switch-core 1.3.0, bare-foundation 0.1.1, bare-make 2.2.0.
+- `./build.sh` from empty `node_modules/` (`vendor/` kept from an earlier build, each repository reset to its pin):
+  exit 0, both app builds `BUILD SUCCEEDED`. The app embeds sodium-native 5.3.0, bare-foundation 0.1.1, bare-inspect
+  3.1.11, bare-type 1.6.0 and udx-native 1.22.3.
+- `./build.sh run`, with `dht-relay-http --host 127.0.0.1` and `peer.js` on the Mac: the worklet logged `up`, then
+  `peers - 1` 1.0 s later.
+
+Then the same app built with a relay on another port, which no other simulator on the Mac used, and `peer.js`
+flipped six times, 3 s apart:
+
+| Launch to `up` | `up` to the first peer | `peer.js` to the watch (ms) | Relay back to a peer |
+| -------------- | ---------------------- | --------------------------- | -------------------- |
+| 475 ms         | 1,507 ms               | 3, 4, 5, 3, 3, 3            | 6,664 ms             |
+
+- Times are the Mac's clock: `simctl launch`, `peer.js`'s lines and the worklet's in the unified log. Every flip
+  arrived, once.
+- When the relay stopped, the worklet logged `Relay responded with status 410`, `peers - 0` and twice
+  `Could not connect to the server.`; 6.7 s after the relay was back it had its peer, and two more flips arrived
+  (3 ms each).
+- Not run: flips from the watch (no XCUITest runner this time), memory, a real watch.
+
+## November 2026
 
 Measured on 2026-11-07 on one Mac, in the simulator, and on 2026-11-10 on a real Apple Watch, once (see
 [On a real watch](#on-a-real-watch)).

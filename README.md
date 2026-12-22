@@ -57,7 +57,7 @@ Press enter in `peer.js` and the switch flips on the watch, flip it on the watch
 
 ## Results
 
-[`RESULTS.md`](RESULTS.md) has the runs of November 2026, in the simulator and on a real Apple Watch, with the pins and patches of that time (Bare v1.36.2, `@hyperswarm/dht-relay`).
+[`RESULTS.md`](RESULTS.md) has a run of this build in the simulator on 2026-12-22, and the runs of November 2026, in the simulator and on a real Apple Watch, with the pins and patches of that time (Bare v1.36.2, `@hyperswarm/dht-relay`).
 
 ## License
 
